@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surgtest — Ace NEET SS & INI SS</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFBFD;
+    --surface: #FFFFFF;
+    --surface-2: #F0F4F8;
+    --text-primary: #0F1729;
+    --text-secondary: #4A5568;
+    --text-muted: #8896AB;
+    --accent: #1B6EF3;
+    --accent-dark: #1558C7;
+    --accent-light: #E8F0FE;
+    --accent-2: #06D6A0;
+    --accent-2-light: #E6FAF4;
+    --accent-3: #FF6B35;
+    --border: #E2E8F0;
+    --border-light: #F1F5F9;
+    --shadow-sm: 0 1px 3px rgba(15,23,41,0.04), 0 1px 2px rgba(15,23,41,0.06);
+    --shadow-md: 0 4px 16px rgba(15,23,41,0.06), 0 2px 4px rgba(15,23,41,0.04);
+    --shadow-lg: 0 12px 40px rgba(15,23,41,0.08), 0 4px 12px rgba(15,23,41,0.04);
+    --shadow-xl: 0 24px 64px rgba(15,23,41,0.1), 0 8px 24px rgba(15,23,41,0.06);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,251,253,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-light);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-sm); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 24px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--accent);
+    text-decoration: none; letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--text-primary); }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links > a, .nav-item > .nav-trigger {
+    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+    text-decoration: none; transition: color 0.2s;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    background: none; border: none; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .nav-links > a:hover, .nav-item:hover > .nav-trigger { color: var(--accent); background: var(--accent-light); }
+  .nav-item { position: relative; }
+  .nav-item:hover > .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+
+  /* Mega menu */
+  .mega-menu {
+    position: absolute; top: 100%; right: 0; transform: translateY(8px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-xl);
+    padding: 24px;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    pointer-events: none;
+    z-index: 200;
+    width: 820px;
+    max-width: calc(100vw - 48px);
+  }
+  .mega-menu::before {
+    content: ''; position: absolute; top: -8px; left: 0; right: 0; height: 8px;
+  }
+  .mega-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  .mega-col h4 {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--text-muted);
+    margin-bottom: 12px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .mega-col h4 .exam-badge {
+    display: inline-block; font-size: 9px; padding: 2px 6px;
+    border-radius: 4px; margin-left: 6px; vertical-align: middle;
+    font-weight: 700; letter-spacing: 0.5px;
+  }
+  .exam-badge.neet { background: var(--accent-light); color: var(--accent); }
+  .exam-badge.ini { background: #FFF3E0; color: #E65100; }
+  .mega-col a {
+    display: block; font-size: 13px; font-weight: 500;
+    color: var(--text-secondary); text-decoration: none;
+    padding: 5px 8px; border-radius: 6px;
+    transition: all 0.15s; margin-bottom: 2px;
+  }
+  .mega-col a:hover { color: var(--accent); background: var(--accent-light); }
+  .mega-divider {
+    grid-column: 1 / -1; height: 1px;
+    background: var(--border-light); margin: 4px 0;
+  }
+
+  /* Smaller dropdown for non-mega items */
+  .dropdown {
+    position: absolute; top: 100%; left: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: var(--shadow-lg);
+    padding: 8px; min-width: 200px;
+    opacity: 0; visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    pointer-events: none; z-index: 200;
+  }
+  .dropdown::before {
+    content: ''; position: absolute; top: -8px; left: 0; right: 0; height: 8px;
+  }
+  .nav-item:hover > .dropdown { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+  .dropdown a {
+    display: block; padding: 8px 12px; font-size: 13px; font-weight: 500;
+    color: var(--text-secondary); text-decoration: none; border-radius: 8px;
+    transition: all 0.15s;
+  }
+  .dropdown a:hover { color: var(--accent); background: var(--accent-light); }
+
+  .nav-cta {
+    background: var(--accent) !important; color: #fff !important;
+    padding: 10px 20px !important; border-radius: 10px !important;
+    font-weight: 600 !important; font-size: 13px !important;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+  .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; }
+
+  .chevron-down {
+    width: 12px; height: 12px; transition: transform 0.2s;
+  }
+  .nav-item:hover .chevron-down { transform: rotate(180deg); }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2; color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 16px; color: var(--text-secondary);
+    max-width: 520px; line-height: 1.6;
+  }
+
+  /* ─── FOLD 1: HERO ─── */
+  .hero {
+    padding: 140px 24px 100px;
+    background: linear-gradient(170deg, #EBF2FE 0%, var(--bg) 55%, #E6FAF4 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(27,110,243,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(6,214,160,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero .container {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-light); color: var(--accent);
+    padding: 6px 14px 6px 8px; border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+    margin-bottom: 24px; letter-spacing: 0.5px;
+  }
+  .hero-badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-2);
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.12; color: var(--text-primary);
+    margin-bottom: 20px; letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), #6C63FF);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--text-secondary);
+    line-height: 1.7; margin-bottom: 12px;
+  }
+  .hero-features {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    margin-bottom: 36px;
+  }
+  .hero-features span {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--text-secondary);
+  }
+  .hero-features span::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--accent-2);
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #fff;
+    padding: 15px 28px; border-radius: 12px;
+    font-size: 15px; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(27,110,243,0.25);
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,110,243,0.3); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface); color: var(--text-primary);
+    padding: 15px 28px; border-radius: 12px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .hero-trust {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--text-muted);
+  }
+  .hero-trust-avatars {
+    display: flex;
+  }
+  .hero-trust-avatars span {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid #fff;
+    margin-left: -8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+  }
+  .hero-trust-avatars span:first-child { margin-left: 0; }
+  .hero-trust strong { color: var(--text-primary); font-weight: 700; }
+
+  /* Phone mockup */
+  .hero-visual { position: relative; z-index: 2; display: flex; justify-content: center; }
+  .phone-mockup {
+    width: 280px; height: 560px;
+    background: var(--text-primary);
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: var(--shadow-xl), 0 0 0 1px rgba(0,0,0,0.05);
+    position: relative;
+    transform: perspective(800px) rotateY(-8deg) rotateX(3deg);
+    transition: transform 0.4s;
+  }
+  .phone-mockup:hover { transform: perspective(800px) rotateY(-2deg) rotateX(1deg); }
+  .phone-screen {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #1B3A6B 0%, #0F2444 100%);
+    border-radius: 30px; overflow: hidden;
+    padding: 20px 16px;
+    position: relative;
+  }
+  .phone-notch {
+    width: 100px; height: 28px;
+    background: var(--text-primary);
+    border-radius: 0 0 16px 16px;
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  }
+  .phone-app-header {
+    margin-top: 36px; text-align: center;
+    color: #fff; margin-bottom: 24px;
+  }
+  .phone-app-header h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .phone-app-header p { font-size: 11px; opacity: 0.6; }
+  .phone-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .phone-stat {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 12px;
+    text-align: center; color: #fff;
+  }
+  .phone-stat .val { font-size: 22px; font-weight: 800; }
+  .phone-stat .lbl { font-size: 9px; opacity: 0.5; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .phone-progress-bar {
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px; height: 6px;
+    margin: 16px 0 8px; overflow: hidden;
+  }
+  .phone-progress-fill {
+    height: 100%; width: 72%;
+    background: linear-gradient(90deg, var(--accent-2), #34D399);
+    border-radius: 100px;
+  }
+  .phone-progress-label { font-size: 10px; color: rgba(255,255,255,0.5); }
+  .phone-menu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 16px; }
+  .phone-menu-item {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 10px 4px;
+    text-align: center; color: #fff;
+  }
+  .phone-menu-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    margin: 0 auto 6px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .phone-menu-item span { font-size: 9px; opacity: 0.7; }
+
+  /* floating badges around phone */
+  .float-badge {
+    position: absolute; background: var(--surface);
+    border-radius: 12px; padding: 10px 14px;
+    box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; color: var(--text-primary);
+    animation: float 4s ease-in-out infinite;
+    z-index: 3;
+  }
+  .float-badge .ico {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .fb-1 { top: 80px; right: -20px; animation-delay: 0s; }
+  .fb-2 { bottom: 120px; left: -30px; animation-delay: 1.5s; }
+  .fb-3 { bottom: 40px; right: -10px; animation-delay: 3s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ─── FOLD 2: SUBJECTS ─── */
+  .subjects { background: var(--surface); }
+  .subjects-header { text-align: center; margin-bottom: 56px; }
+  .subjects-header .section-subtitle { margin: 0 auto; }
+  .subjects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .subject-card {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: all 0.3s;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .subject-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--card-accent, var(--accent));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .subject-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .subject-card:hover::before { opacity: 1; }
+  .subject-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+  }
+  .subject-card h3 {
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .subject-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .subject-tags span {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px;
+    background: var(--accent-light); color: var(--accent);
+  }
+  .subject-tags span.ini { background: #FFF3E0; color: #E65100; }
+  .subject-tags span.sub { background: var(--accent-2-light); color: #047857; }
+  .subject-link {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    transition: gap 0.2s;
+  }
+  .subject-link:hover { gap: 8px; }
+
+  /* ─── FOLD 3: WHY APP ─── */
+  .why-app {
+    background: linear-gradient(180deg, var(--bg) 0%, #F0F4F8 100%);
+  }
+  .why-app-header { text-align: center; margin-bottom: 56px; }
+  .why-app-header .section-subtitle { margin: 0 auto; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    margin-bottom: 48px;
+  }
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 32px 24px; text-align: center;
+    transition: all 0.3s;
+  }
+  .why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .why-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .why-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .why-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .why-app .cta-center { text-align: center; }
+
+  /* ─── FOLD 4: EXAM STREAMS ─── */
+  .exam-streams { background: var(--surface); }
+  .exam-header { text-align: center; margin-bottom: 48px; }
+  .exam-header .section-subtitle { margin: 0 auto; }
+  .exam-tabs {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 40px;
+  }
+  .exam-tab {
+    padding: 10px 24px; border-radius: 100px;
+    font-size: 14px; font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-secondary);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .exam-tab.active, .exam-tab:hover {
+    background: var(--accent); color: #fff;
+    border-color: var(--accent);
+  }
+  .exam-content { display: none; }
+  .exam-content.active { display: block; }
+  .exam-pathways {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px; max-width: 860px; margin: 0 auto;
+  }
+  .pathway-chip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; color: var(--text-primary);
+  }
+  .pathway-chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+  .pathway-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ─── FOLD 5: POPULAR PRODUCTS ─── */
+  .products {
+    background: var(--text-primary);
+    color: #fff;
+  }
+  .products .section-label { color: var(--accent-2); }
+  .products .section-title { color: #fff; }
+  .products .section-subtitle { color: rgba(255,255,255,0.6); }
+  .products-header { text-align: center; margin-bottom: 56px; }
+  .products-header .section-subtitle { margin: 0 auto; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .product-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .product-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-4px);
+  }
+  .product-price {
+    font-size: 28px; font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .product-price .currency { font-size: 16px; font-weight: 600; opacity: 0.6; }
+  .product-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .product-card p { font-size: 13px; opacity: 0.5; line-height: 1.5; margin-bottom: 20px; }
+  .product-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent-2); text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .product-cta:hover { gap: 10px; }
+
+  /* ─── FOLD 6: SOCIAL PROOF ─── */
+  .social-proof { background: var(--surface); }
+  .proof-header { text-align: center; margin-bottom: 56px; }
+  .proof-header .section-subtitle { margin: 0 auto; }
+  .proof-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; margin-bottom: 56px;
+  }
+  .proof-stat {
+    text-align: center; padding: 28px 16px;
+    background: var(--bg); border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+  }
+  .proof-stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .proof-stat .lbl {
+    font-size: 13px; color: var(--text-muted); font-weight: 500;
+  }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .testimonial {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .testimonial-stars { color: #FBBF24; font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+  .testimonial p {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.7; margin-bottom: 16px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .testimonial-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+  }
+  .testimonial-name { font-size: 13px; font-weight: 700; }
+  .testimonial-role { font-size: 11px; color: var(--text-muted); }
+
+  /* ─── VIDEO TESTIMONIALS ─── */
+  .video-testimonials {
+    background: var(--bg);
+  }
+  .vt-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .vt-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .vt-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .vt-video-wrap {
+    position: relative; width: 100%;
+    aspect-ratio: 16 / 10;
+    cursor: pointer; overflow: hidden;
+  }
+  .vt-thumb {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .vt-thumb-initials {
+    font-size: 36px; font-weight: 800; color: rgba(255,255,255,0.25);
+    letter-spacing: 2px;
+  }
+  .vt-play-overlay {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.15);
+    transition: background 0.2s;
+  }
+  .vt-card:hover .vt-play-overlay { background: rgba(0,0,0,0.3); }
+  .vt-play-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--accent);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .vt-card:hover .vt-play-btn { transform: scale(1.1); }
+  .vt-info { padding: 20px; }
+  .vt-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .vt-role { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+  .vt-quote {
+    font-size: 13px; color: var(--text-secondary);
+    line-height: 1.6; font-style: italic;
+  }
+
+  /* ─── TOPPERS GALLERY ─── */
+  .toppers-gallery {
+    background: linear-gradient(180deg, var(--surface) 0%, #F0F4F8 100%);
+  }
+  .tg-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .tg-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 28px 20px 24px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .tg-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .tg-photo {
+    width: 80px; height: 80px; border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .tg-photo span {
+    font-size: 24px; font-weight: 800; color: rgba(255,255,255,0.85);
+    letter-spacing: 1px;
+  }
+  .tg-rank {
+    display: inline-block;
+    background: linear-gradient(135deg, #F59E0B, #F97316);
+    color: #fff; font-size: 11px; font-weight: 800;
+    padding: 3px 12px; border-radius: 100px;
+    letter-spacing: 0.5px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(245,158,11,0.3);
+  }
+  .tg-card h4 {
+    font-size: 15px; font-weight: 700; margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+  .tg-stream {
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .tg-exam {
+    font-size: 11px; color: var(--text-muted); font-weight: 500;
+  }
+
+  @media (max-width: 1024px) {
+    .vt-grid { grid-template-columns: repeat(2, 1fr); }
+    .tg-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .vt-grid { grid-template-columns: 1fr; }
+    .tg-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ─── MRCS BANNER ─── */
+  .mrcs-banner {
+    background: linear-gradient(135deg, #F8F4F0 0%, #F0EBE4 100%);
+    position: relative; overflow: hidden;
+  }
+  .mrcs-banner::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(139,90,43,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .mrcs-banner .container {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px; position: relative; z-index: 2;
+  }
+  .mrcs-content { max-width: 580px; }
+  .mrcs-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(139,90,43,0.1); color: #8B5A2B;
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .mrcs-content h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3.5vw, 34px);
+    line-height: 1.2; color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+  .mrcs-content p {
+    font-size: 15px; color: var(--text-secondary);
+    line-height: 1.7; margin-bottom: 24px;
+  }
+  .mrcs-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #8B5A2B; color: #fff;
+    padding: 14px 28px; border-radius: 12px;
+    font-size: 14px; font-weight: 700;
+    text-decoration: none; transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(139,90,43,0.2);
+  }
+  .mrcs-cta:hover { background: #724A23; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,90,43,0.25); }
+  .mrcs-visual {
+    flex-shrink: 0;
+    width: 200px; height: 200px;
+    background: rgba(139,90,43,0.06);
+    border-radius: 24px; border: 1px solid rgba(139,90,43,0.1);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px; text-align: center;
+  }
+  .mrcs-visual-icon { font-size: 48px; }
+  .mrcs-visual-text {
+    font-size: 13px; font-weight: 700; color: #8B5A2B;
+    letter-spacing: 0.5px;
+  }
+  .mrcs-visual-sub { font-size: 11px; color: var(--text-muted); }
+  @media (max-width: 768px) {
+    .mrcs-banner .container { flex-direction: column; text-align: center; }
+    .mrcs-visual { width: 160px; height: 160px; margin: 0 auto; }
+  }
+
+  /* ─── FOLD 7: DOWNLOAD CTA ─── */
+  .download-cta {
+    background: linear-gradient(135deg, #0F2444 0%, #1B3A6B 50%, #1B6EF3 100%);
+    color: #fff; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .download-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(6,214,160,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(27,110,243,0.2) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .download-cta .container { position: relative; z-index: 2; }
+  .download-cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 4.5vw, 44px);
+    margin-bottom: 16px;
+  }
+  .download-cta p {
+    font-size: 16px; opacity: 0.7;
+    max-width: 500px; margin: 0 auto 40px; line-height: 1.6;
+  }
+  .download-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .store-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 14px 28px; border-radius: 14px;
+    color: #fff; text-decoration: none;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .store-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+  .store-btn-icon { font-size: 24px; }
+  .store-btn-text { text-align: left; }
+  .store-btn-text small { font-size: 10px; opacity: 0.6; display: block; }
+  .store-btn-text strong { font-size: 15px; }
+
+  /* ─── STICKY BAR ─── */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15,23,41,0.95);
+    backdrop-filter: blur(16px);
+    padding: 12px 24px;
+    transform: translateY(100%);
+    transition: transform 0.4s;
+    display: none;
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sticky-inner p { color: #fff; font-size: 14px; font-weight: 600; }
+  .sticky-inner .btn-primary { padding: 10px 24px; font-size: 13px; border-radius: 10px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-primary); color: rgba(255,255,255,0.5);
+    padding: 48px 24px 24px; text-align: center;
+    font-size: 13px;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: #fff; }
+  .footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 20px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero .container { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { display: none; }
+    .hero-features { justify-content: center; }
+    .hero-ctas { justify-content: center; }
+    .hero-trust { justify-content: center; }
+    .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .proof-stats { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 72px 16px; }
+    .hero { padding: 120px 16px 72px; }
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: block; }
+    .subjects-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .proof-stats { grid-template-columns: 1fr 1fr; }
+    .exam-pathways { grid-template-columns: 1fr 1fr; }
+    .sticky-bar { display: block; }
+  }
+  @media (max-width: 1100px) {
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: block; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+  .delay-5 { transition-delay: 0.5s; }
+  .delay-6 { transition-delay: 0.6s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Surg<span>test</span></a>
+    <div class="nav-links">
+
+      <!-- SUPER SPECIALITY (Mega Menu) -->
+      <div class="nav-item">
+        <button class="nav-trigger">Super Speciality <svg class="chevron-down" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega-menu" style="min-width:820px">
+          <div class="mega-grid" style="grid-template-columns: repeat(4, 1fr);">
+
+            <!-- Surgery -->
+            <div class="mega-col">
+              <h4>🔪 Surgery</h4>
+              <div style="margin-bottom:10px">
+                <div style="font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1px;margin:8px 0 4px 8px;">NEET SS</div>
+                <a href="/neetss-mch-general-surgery/">General Surgery</a>
+              </div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#E65100;letter-spacing:1px;margin:8px 0 4px 8px;">INI SS</div>
+                <a href="/neetss-mch-gi-surgery/">GI Surgery</a>
+                <a href="/neetss-mch-onco-surgery/">Onco Surgery</a>
+                <a href="/neetss-mch-urology/">Urology</a>
+                <a href="/neetss-mch-neurosurgery/">Neurosurgery</a>
+                <a href="/neet-ss-plastic-surgery/">Plastic Surgery</a>
+                <a href="/neetss-ctvs/">CTVS</a>
+                <a href="#">Pediatric Surgery</a>
+                <a href="#">HPB Surgery</a>
+                <a href="#">Endocrine Surgery</a>
+              </div>
+            </div>
+
+            <!-- Medicine -->
+            <div class="mega-col">
+              <h4>💊 Medicine</h4>
+              <div style="margin-bottom:10px">
+                <div style="font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1px;margin:8px 0 4px 8px;">NEET SS</div>
+                <a href="/neetss-medicine-preparation-course/">General Medicine</a>
+              </div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#E65100;letter-spacing:1px;margin:8px 0 4px 8px;">INI SS</div>
+                <a href="/neetss-dm-neurology/">Neurology</a>
+                <a href="/neetss-dm-nephrology/">Nephrology</a>
+                <a href="/neet-ss-dm-cardiology/">Cardiology</a>
+                <a href="#">Gastroenterology</a>
+                <a href="#">Endocrinology</a>
+                <a href="#">Medical Oncology</a>
+                <a href="#">Clinical Hematology</a>
+              </div>
+            </div>
+
+            <!-- OBG + ENT -->
+            <div class="mega-col">
+              <h4>🩺 OBG</h4>
+              <div style="margin-bottom:10px">
+                <div style="font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1px;margin:8px 0 4px 8px;">NEET SS</div>
+                <a href="/neetss-mch-obg-course/">OBG for MCh</a>
+              </div>
+              <div style="margin-bottom:16px">
+                <div style="font-size:10px;font-weight:700;color:#E65100;letter-spacing:1px;margin:8px 0 4px 8px;">INI SS</div>
+                <a href="/neetss-mch-gynaec-oncology/">Gynaec Oncology</a>
+                <a href="/reproductive-medicine-for-mch/">Reproductive Medicine</a>
+              </div>
+
+              <h4>👂 ENT</h4>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1px;margin:8px 0 4px 8px;">NEET SS</div>
+                <a href="/neetss-mch-ent-course/">ENT for MCh</a>
+              </div>
+            </div>
+
+            <!-- Pediatrics + Others -->
+            <div class="mega-col">
+              <h4>👶 Pediatrics</h4>
+              <div style="margin-bottom:10px">
+                <div style="font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1px;margin:8px 0 4px 8px;">NEET SS</div>
+                <a href="#">Neonatology</a>
+                <a href="#">Pediatric Cardiology</a>
+                <a href="#">Pediatric Neurology</a>
+                <a href="#">Pediatric Gastro</a>
+              </div>
+              <div style="margin-bottom:16px">
+                <div style="font-size:10px;font-weight:700;color:#E65100;letter-spacing:1px;margin:8px 0 4px 8px;">INI SS</div>
+                <a href="#">Neonatology</a>
+                <a href="#">Pediatric Neurology</a>
+                <a href="#">Pediatric Gastro</a>
+              </div>
+
+              <h4 style="margin-top:8px">More Subjects</h4>
+              <a href="/neetss-anaesthesia-preparation-course/">💉 Anesthesia</a>
+              <a href="/neet-ss-pathology/">🔬 Pathology</a>
+              <a href="/neet-ss-psychiatry/">🧠 Psychiatry</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple links -->
+      <a href="/our-team/">About</a>
+      <a href="/blog/">Blog</a>
+
+      <a href="https://play.google.com/store/apps/details?id=tech.vgts.surgtest" class="nav-cta">Download App</a>
+    </div>
+    <button class="mobile-menu-btn" aria-label="Menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- FOLD 1: HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge fade-up">
+        <span class="hero-badge-dot"></span>
+        INDIA'S #1 SUPER-SPECIALITY PREP APP
+      </div>
+      <h1 class="fade-up delay-1">Ace <em>NEET SS &amp; INI SS</em> with the Surgtest App</h1>
+      <div class="hero-features fade-up delay-2">
+        <span>MCQ Banks</span>
+        <span>Grand Tests</span>
+        <span>Video Lectures</span>
+        <span>Performance Analytics</span>
+      </div>
+      <div class="hero-ctas fade-up delay-3">
+        <a href="https://play.google.com/store/apps/details?id=tech.vgts.surgtest" class="btn-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14l7-7-7-7z"/><path d="M5 12h14"/></svg>
+          Download App Now
+        </a>
+        <a href="#subjects" class="btn-secondary">
+          Explore Super Specialities
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust fade-up delay-4">
+        <div class="hero-trust-avatars">
+          <span style="background:#1B6EF3">D</span>
+          <span style="background:#06D6A0">R</span>
+          <span style="background:#FF6B35">A</span>
+          <span style="background:#6C63FF">S</span>
+        </div>
+        <span><strong>15,000+</strong> Doctors Preparing with Surgtest</span>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-2">
+      <div style="position:relative">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-app-header">
+              <h3>Surgtest</h3>
+              <p>Your Dashboard</p>
+            </div>
+            <div class="phone-stat-row">
+              <div class="phone-stat">
+                <div class="val">847</div>
+                <div class="lbl">MCQs Done</div>
+              </div>
+              <div class="phone-stat">
+                <div class="val">72%</div>
+                <div class="lbl">Accuracy</div>
+              </div>
+            </div>
+            <div class="phone-progress-bar"><div class="phone-progress-fill"></div></div>
+            <div class="phone-progress-label">Syllabus Coverage: 72%</div>
+            <div class="phone-menu-grid">
+              <div class="phone-menu-item">
+                <div class="phone-menu-icon" style="background:rgba(27,110,243,0.2)">📝</div>
+                <span>MCQs</span>
+              </div>
+              <div class="phone-menu-item">
+                <div class="phone-menu-icon" style="background:rgba(6,214,160,0.2)">🏆</div>
+                <span>Tests</span>
+              </div>
+              <div class="phone-menu-item">
+                <div class="phone-menu-icon" style="background:rgba(255,107,53,0.2)">🎥</div>
+                <span>Videos</span>
+              </div>
+              <div class="phone-menu-item">
+                <div class="phone-menu-icon" style="background:rgba(108,99,255,0.2)">📊</div>
+                <span>Analytics</span>
+              </div>
+              <div class="phone-menu-item">
+                <div class="phone-menu-icon" style="background:rgba(251,191,36,0.2)">📑</div>
+                <span>Notes</span>
+              </div>
+              <div class="phone-menu-item">
+                <div class="phone-menu-icon" style="background:rgba(236,72,153,0.2)">🔖</div>
+                <span>Bookmarks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- floating badges -->
+        <div class="float-badge fb-1">
+          <div class="ico" style="background:#E6FAF4; color:#06D6A0">✓</div>
+          Rank #12 All India
+        </div>
+        <div class="float-badge fb-2">
+          <div class="ico" style="background:#FFF3E0; color:#FF6B35">🔥</div>
+          7 Day Streak
+        </div>
+        <div class="float-badge fb-3">
+          <div class="ico" style="background:#E8F0FE; color:#1B6EF3">📈</div>
+          +18% This Week
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD 2: SUBJECTS -->
+<section class="subjects" id="subjects">
+  <div class="container">
+    <div class="subjects-header">
+      <div class="section-label fade-up">Browse Specialities</div>
+      <h2 class="section-title fade-up delay-1">Choose Your Super Speciality</h2>
+      <p class="section-subtitle fade-up delay-2">Comprehensive preparation resources across all major super-speciality streams for NEET SS and INI SS examinations.</p>
+    </div>
+    <div class="subjects-grid">
+      <!-- Surgery -->
+      <div class="subject-card fade-up" style="--card-accent:#1B6EF3">
+        <div class="subject-icon" style="background:#E8F0FE">🔪</div>
+        <h3>Surgery</h3>
+        <div class="subject-tags">
+          <span>NEET SS</span>
+          <span class="ini">INI SS</span>
+        </div>
+        <a href="#" class="subject-link">Explore Super Speciality →</a>
+      </div>
+      <!-- Medicine -->
+      <div class="subject-card fade-up delay-1" style="--card-accent:#06D6A0">
+        <div class="subject-icon" style="background:#E6FAF4">💊</div>
+        <h3>Medicine</h3>
+        <div class="subject-tags">
+          <span>NEET SS</span>
+          <span class="ini">INI SS</span>
+        </div>
+        <a href="#" class="subject-link">Explore Super Speciality →</a>
+      </div>
+      <!-- OBG -->
+      <div class="subject-card fade-up delay-2" style="--card-accent:#EC4899">
+        <div class="subject-icon" style="background:#FDF2F8">🩺</div>
+        <h3>OBG</h3>
+        <div class="subject-tags">
+          <span>NEET SS</span>
+          <span class="ini">INI SS</span>
+        </div>
+        <a href="#" class="subject-link">Explore Super Speciality →</a>
+      </div>
+      <!-- ENT -->
+      <div class="subject-card fade-up delay-3" style="--card-accent:#FF6B35">
+        <div class="subject-icon" style="background:#FFF3E0">👂</div>
+        <h3>ENT</h3>
+        <div class="subject-tags">
+          <span>NEET SS</span>
+        </div>
+        <a href="#" class="subject-link">Explore Super Speciality →</a>
+      </div>
+      <!-- Anesthesia -->
+      <div class="subject-card fade-up delay-4" style="--card-accent:#6C63FF">
+        <div class="subject-icon" style="background:#EDEBFE">💉</div>
+        <h3>Anesthesia</h3>
+        <div class="subject-tags">
+          <span>NEET SS</span>
+        </div>
+        <a href="#" class="subject-link">Explore Super Speciality →</a>
+      </div>
+      <!-- Pathology -->
+      <div class="subject-card fade-up delay-5" style="--card-accent:#F59E0B">
+        <div class="subject-icon" style="background:#FFFBEB">🔬</div>
+        <h3>Pathology</h3>
+        <div class="subject-tags">
+          <span>NEET SS</span>
+        </div>
+        <a href="#" class="subject-link">Explore Super Speciality →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD 3: WHY APP -->
+<section class="why-app">
+  <div class="container">
+    <div class="why-app-header">
+      <div class="section-label fade-up">Built for Doctors</div>
+      <h2 class="section-title fade-up delay-1">Why Doctors Prefer the Surgtest App</h2>
+      <p class="section-subtitle fade-up delay-2">Everything you need to crack super-speciality exams, in one powerful app.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon" style="background:#E8F0FE">🎯</div>
+        <h3>Practice Smart</h3>
+        <p>Topic-wise MCQs with detailed explanations to build conceptual clarity.</p>
+      </div>
+      <div class="why-card fade-up delay-1">
+        <div class="why-icon" style="background:#FFF3E0">⏱️</div>
+        <h3>Test Like Real Exam</h3>
+        <p>Timed Grand Tests with leaderboards to simulate exam-day pressure.</p>
+      </div>
+      <div class="why-card fade-up delay-2">
+        <div class="why-icon" style="background:#E6FAF4">📱</div>
+        <h3>Learn Anywhere</h3>
+        <p>Recorded video lectures and notes available inside the app, anytime.</p>
+      </div>
+      <div class="why-card fade-up delay-3">
+        <div class="why-icon" style="background:#EDEBFE">📊</div>
+        <h3>Improve Faster</h3>
+        <p>Weak area analytics and smart bookmarks to focus where it matters most.</p>
+      </div>
+    </div>
+    <div class="cta-center fade-up">
+      <a href="https://play.google.com/store/apps/details?id=tech.vgts.surgtest" class="btn-primary">
+        Download App
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD 4: EXAM STREAMS -->
+<section class="exam-streams" id="exams">
+  <div class="container">
+    <div class="exam-header">
+      <div class="section-label fade-up">Exam Streams</div>
+      <h2 class="section-title fade-up delay-1">Pick Your Exam Pathway</h2>
+      <p class="section-subtitle fade-up delay-2">Tailored preparation paths for every super-speciality examination.</p>
+    </div>
+    <div class="exam-tabs fade-up delay-3">
+      <button class="exam-tab active" data-tab="neetss">NEET SS</button>
+      <button class="exam-tab" data-tab="iniss">INI SS</button>
+    </div>
+    <div class="exam-content active" id="tab-neetss">
+      <div class="exam-pathways">
+        <a href="#" class="pathway-chip"><span class="pathway-dot"></span>General Surgery</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot"></span>General Medicine</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot"></span>OBG</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot"></span>ENT</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot"></span>Anesthesia</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot"></span>Pathology</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot"></span>Psychiatry</a>
+      </div>
+    </div>
+    <div class="exam-content" id="tab-iniss">
+      <div class="exam-pathways">
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>GI Surgery</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Onco Surgery</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Urology</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Neurosurgery</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Neurology</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Nephrology</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Cardiology</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Gynaec Oncology</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Plastic Surgery</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>CTVS</a>
+        <a href="#" class="pathway-chip"><span class="pathway-dot" style="background:#E65100"></span>Reproductive Medicine</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD 5: POPULAR PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="products-header">
+      <div class="section-label fade-up">Popular Packs</div>
+      <h2 class="section-title fade-up delay-1">Start Preparing Today</h2>
+      <p class="section-subtitle fade-up delay-2">Affordable, focused packages designed to maximize your exam performance.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card fade-up">
+        <div class="product-price" style="font-size:20px; opacity:0.8">Grand</div>
+        <h3>Mock Test Series</h3>
+        <p>Full-length timed mock tests matching real exam pattern.</p>
+        <a href="#" class="product-cta">Open in App →</a>
+      </div>
+      <div class="product-card fade-up delay-1">
+        <div class="product-price" style="font-size:20px; opacity:0.8">Best Seller</div>
+        <h3>Rapid Revision</h3>
+        <p>High-yield revision packages with last-minute notes and MCQs.</p>
+        <a href="#" class="product-cta">Open in App →</a>
+      </div>
+      <div class="product-card fade-up delay-2">
+        <div class="product-price" style="font-size:20px; opacity:0.8">Live</div>
+        <h3>Critical Care Classes</h3>
+        <p>Interactive live sessions covering critical care topics in depth.</p>
+        <a href="#" class="product-cta">Open in App →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD 6: SOCIAL PROOF -->
+<section class="social-proof" id="proof">
+  <div class="container">
+    <div class="proof-header">
+      <div class="section-label fade-up">Trusted by Doctors</div>
+      <h2 class="section-title fade-up delay-1">Where Toppers Are Made</h2>
+      <p class="section-subtitle fade-up delay-2">Join thousands of doctors who chose Surgtest and cracked their dream super-speciality seat.</p>
+    </div>
+    <div class="proof-stats">
+      <div class="proof-stat fade-up">
+        <div class="num">15,000+</div>
+        <div class="lbl">Doctors on Surgtest</div>
+      </div>
+      <div class="proof-stat fade-up delay-1">
+        <div class="num">8</div>
+        <div class="lbl">Speciality Streams</div>
+      </div>
+      <div class="proof-stat fade-up delay-2">
+        <div class="num">50K+</div>
+        <div class="lbl">MCQs Practised Daily</div>
+      </div>
+      <div class="proof-stat fade-up delay-3">
+        <div class="num">4.8★</div>
+        <div class="lbl">App Store Rating</div>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial fade-up">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Surgtest analytics helped me identify weak areas I never knew I had. Cleared NEET SS Surgery in my first attempt."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:#1B6EF3">DS</div>
+          <div><div class="testimonial-name">Dr. Sneha R.</div><div class="testimonial-role">MCh General Surgery</div></div>
+        </div>
+      </div>
+      <div class="testimonial fade-up delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"The grand tests are perfectly timed and match the real exam pattern. Best investment I made during my preparation."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:#06D6A0">AK</div>
+          <div><div class="testimonial-name">Dr. Amit K.</div><div class="testimonial-role">DM Cardiology</div></div>
+        </div>
+      </div>
+      <div class="testimonial fade-up delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Video lectures inside the app made it easy to study during hospital duties. Highly recommend for any SS aspirant."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:#FF6B35">PM</div>
+          <div><div class="testimonial-name">Dr. Priya M.</div><div class="testimonial-role">MCh Urology</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD: VIDEO TESTIMONIALS -->
+<section class="video-testimonials">
+  <div class="container">
+    <div class="vt-header" style="text-align:center; margin-bottom:56px;">
+      <div class="section-label fade-up">Hear From Our Students</div>
+      <h2 class="section-title fade-up delay-1">What Doctors Say About Surgtest</h2>
+      <p class="section-subtitle fade-up delay-2" style="margin:0 auto;">Real stories from real doctors who cracked their super-speciality exams with Surgtest.</p>
+    </div>
+    <div class="vt-grid fade-up delay-3">
+      <div class="vt-card">
+        <div class="vt-video-wrap">
+          <div class="vt-play-overlay">
+            <div class="vt-play-btn">▶</div>
+          </div>
+          <div class="vt-thumb" style="background: linear-gradient(135deg, #1B3A6B, #1B6EF3);">
+            <div class="vt-thumb-initials">SK</div>
+          </div>
+        </div>
+        <div class="vt-info">
+          <h4>Dr. Suresh K.</h4>
+          <p class="vt-role">MCh General Surgery — AIR 14</p>
+          <p class="vt-quote">"The structured MCQ practice and analytics made all the difference in my preparation."</p>
+        </div>
+      </div>
+      <div class="vt-card">
+        <div class="vt-video-wrap">
+          <div class="vt-play-overlay">
+            <div class="vt-play-btn">▶</div>
+          </div>
+          <div class="vt-thumb" style="background: linear-gradient(135deg, #047857, #06D6A0);">
+            <div class="vt-thumb-initials">NP</div>
+          </div>
+        </div>
+        <div class="vt-info">
+          <h4>Dr. Neha P.</h4>
+          <p class="vt-role">DM Neurology — AIR 8</p>
+          <p class="vt-quote">"Grand tests on Surgtest perfectly mimicked the real exam environment. Couldn't have done it without this app."</p>
+        </div>
+      </div>
+      <div class="vt-card">
+        <div class="vt-video-wrap">
+          <div class="vt-play-overlay">
+            <div class="vt-play-btn">▶</div>
+          </div>
+          <div class="vt-thumb" style="background: linear-gradient(135deg, #7C3AED, #A78BFA);">
+            <div class="vt-thumb-initials">RV</div>
+          </div>
+        </div>
+        <div class="vt-info">
+          <h4>Dr. Rahul V.</h4>
+          <p class="vt-role">MCh Urology — AIR 5</p>
+          <p class="vt-quote">"Video lectures inside the app let me study between OT shifts. Highly recommend for working residents."</p>
+        </div>
+      </div>
+      <div class="vt-card">
+        <div class="vt-video-wrap">
+          <div class="vt-play-overlay">
+            <div class="vt-play-btn">▶</div>
+          </div>
+          <div class="vt-thumb" style="background: linear-gradient(135deg, #B45309, #F59E0B);">
+            <div class="vt-thumb-initials">AD</div>
+          </div>
+        </div>
+        <div class="vt-info">
+          <h4>Dr. Ananya D.</h4>
+          <p class="vt-role">DM Cardiology — AIR 11</p>
+          <p class="vt-quote">"The weak-area analytics pinpointed exactly where I needed to improve. My scores jumped within weeks."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD: TOPPERS GALLERY -->
+<section class="toppers-gallery">
+  <div class="container">
+    <div class="tg-header" style="text-align:center; margin-bottom:56px;">
+      <div class="section-label fade-up" style="color:var(--accent-2);">Our Pride</div>
+      <h2 class="section-title fade-up delay-1">Our Toppers, Our Legacy</h2>
+      <p class="section-subtitle fade-up delay-2" style="margin:0 auto;">These doctors chose Surgtest — and went on to secure top ranks in NEET SS and INI SS examinations.</p>
+    </div>
+    <div class="tg-grid fade-up delay-3">
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #1B6EF3, #6C63FF);">
+          <span>MK</span>
+        </div>
+        <div class="tg-rank">AIR 1</div>
+        <h4>Dr. Manish K.</h4>
+        <p class="tg-stream">MCh General Surgery</p>
+        <p class="tg-exam">NEET SS 2025</p>
+      </div>
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #06D6A0, #047857);">
+          <span>PS</span>
+        </div>
+        <div class="tg-rank">AIR 2</div>
+        <h4>Dr. Priyanka S.</h4>
+        <p class="tg-stream">DM Neurology</p>
+        <p class="tg-exam">INI SS 2025</p>
+      </div>
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #FF6B35, #F59E0B);">
+          <span>AJ</span>
+        </div>
+        <div class="tg-rank">AIR 3</div>
+        <h4>Dr. Arjun J.</h4>
+        <p class="tg-stream">MCh Urology</p>
+        <p class="tg-exam">NEET SS 2025</p>
+      </div>
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #EC4899, #A855F7);">
+          <span>SR</span>
+        </div>
+        <div class="tg-rank">AIR 4</div>
+        <h4>Dr. Shreya R.</h4>
+        <p class="tg-stream">DM Cardiology</p>
+        <p class="tg-exam">NEET SS 2025</p>
+      </div>
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #7C3AED, #4F46E5);">
+          <span>VN</span>
+        </div>
+        <div class="tg-rank">AIR 6</div>
+        <h4>Dr. Vikram N.</h4>
+        <p class="tg-stream">MCh GI Surgery</p>
+        <p class="tg-exam">INI SS 2025</p>
+      </div>
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #0891B2, #06B6D4);">
+          <span>DG</span>
+        </div>
+        <div class="tg-rank">AIR 9</div>
+        <h4>Dr. Divya G.</h4>
+        <p class="tg-stream">MCh Onco Surgery</p>
+        <p class="tg-exam">NEET SS 2025</p>
+      </div>
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #DC2626, #F97316);">
+          <span>RB</span>
+        </div>
+        <div class="tg-rank">AIR 12</div>
+        <h4>Dr. Rohan B.</h4>
+        <p class="tg-stream">DM Nephrology</p>
+        <p class="tg-exam">INI SS 2025</p>
+      </div>
+      <div class="tg-card">
+        <div class="tg-photo" style="background: linear-gradient(135deg, #059669, #10B981);">
+          <span>KT</span>
+        </div>
+        <div class="tg-rank">AIR 15</div>
+        <h4>Dr. Kavya T.</h4>
+        <p class="tg-stream">MCh Plastic Surgery</p>
+        <p class="tg-exam">NEET SS 2025</p>
+      </div>
+    </div>
+    <div class="tg-cta fade-up" style="text-align:center; margin-top:48px;">
+      <a href="https://play.google.com/store/apps/details?id=tech.vgts.surgtest" class="btn-primary">
+        Join the Next Batch of Toppers
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MRCS BANNER -->
+<section class="mrcs-banner">
+  <div class="container">
+    <div class="mrcs-content">
+      <div class="mrcs-badge fade-up">MRCS PREPARATION</div>
+      <h2 class="fade-up delay-1">Preparing for MRCS?</h2>
+      <p class="fade-up delay-2">MRCS preparation is offered through Mortimer Green — our dedicated platform for international surgical examination prep, covering both Part A and Part B with expert-led resources.</p>
+      <a href="https://www.mortimergreen.org/" class="mrcs-cta fade-up delay-3" target="_blank" rel="noopener">
+        Visit Mortimer Green
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+    <div class="mrcs-visual fade-up delay-2">
+      <div class="mrcs-visual-icon">🏛️</div>
+      <div class="mrcs-visual-text">Mortimer Green</div>
+      <div class="mrcs-visual-sub">MRCS Part A & Part B</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLD 7: DOWNLOAD CTA -->
+<section class="download-cta" id="download">
+  <div class="container">
+    <h2 class="fade-up">Start Your Super-Speciality Journey Today</h2>
+    <p class="fade-up delay-1">Download the Surgtest app and join 15,000+ doctors who are already preparing smarter.</p>
+    <div class="download-buttons fade-up delay-2">
+      <a href="https://play.google.com/store/apps/details?id=tech.vgts.surgtest" class="store-btn">
+        <span class="store-btn-icon">▶</span>
+        <div class="store-btn-text">
+          <small>GET IT ON</small>
+          <strong>Google Play</strong>
+        </div>
+      </a>
+      <a href="https://apps.apple.com/in/app/surgtest/id1499326693" class="store-btn">
+        <span class="store-btn-icon">🍎</span>
+        <div class="store-btn-text">
+          <small>DOWNLOAD ON THE</small>
+          <strong>App Store</strong>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY BAR (mobile) -->
+<div class="sticky-bar" id="sticky">
+  <div class="sticky-inner">
+    <p>📱 Download Surgtest App</p>
+    <a href="https://play.google.com/store/apps/details?id=tech.vgts.surgtest" class="btn-primary">Download Free</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Blog</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+  <p>© 2026 Surgtest. All rights reserved. A product by VGTS.</p>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  const sticky = document.getElementById('sticky');
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    if (window.innerWidth <= 640) {
+      sticky.classList.toggle('visible', window.scrollY > 600);
+    }
+  });
+
+  // Exam tabs
+  document.querySelectorAll('.exam-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.exam-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.exam-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
